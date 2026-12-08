@@ -9,14 +9,14 @@
     <EnablePackageValidation>true</EnablePackageValidation>
     <PackageValidationBaselineVersion>1.0.1</PackageValidationBaselineVersion>
     <PackageId>Tedd.MortonEncoding</PackageId>
-    <Version>1.1.0</Version>
+    <Version>1.1.28</Version>
     <Authors>Tedd Hansen</Authors>
     <Company>Tedd Hansen</Company>
     <Title>Morton encoding for .NET</Title>
     <Description>Allocation-free 32-bit and 64-bit Morton encoding and decoding (Z-order curves) for two- and three-dimensional unsigned coordinates, with automatic BMI2 acceleration.</Description>
     <PackageTags>Morton;z-order;curve;Lebesgue;bit-interleaving;spatial-index;performance</PackageTags>
     <Copyright>Tedd Hansen</Copyright>
-    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
     <PackageReadmeFile>README.md</PackageReadmeFile>
     <PackageProjectUrl>https://github.com/tedd/Tedd.MortonEncoding</PackageProjectUrl>
     <RepositoryUrl>https://github.com/tedd/Tedd.MortonEncoding.git</RepositoryUrl>

@@ -87,4 +87,4 @@ The shift-and-mask constants derive from the bit-interleaving techniques describ
 
 ## License
 
-[GNU Lesser General Public License 2.1](https://github.com/tedd/Tedd.MortonEncoding/blob/main/LICENSE)
+[Apache License 2.0](https://github.com/tedd/Tedd.MortonEncoding/blob/main/LICENSE)

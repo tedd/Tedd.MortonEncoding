@@ -46,6 +46,7 @@ jobs:
     needs: build-test
     runs-on: windows-latest
     permissions:
+      id-token: write
       contents: write
 
     steps:
@@ -85,12 +86,18 @@ jobs:
 
       # Pin the current publish-nuget-neo implementation because the v1 tag refers
       # to an obsolete release.
+      - name: Log in to NuGet.org with OIDC
+        id: nuget_login
+        uses: NuGet/login@v1
+        with:
+          user: tedd
+
       - name: Publish on version change
         id: publish_nuget
         continue-on-error: true
         uses: tedd/publish-nuget-neo@1a65ed85a859c9f4905b61c58afe6b1dcbb74ae4
         with:
-          NUGET_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
           PROJECT_FILE_PATH: src/Tedd.MortonEncoding/Tedd.MortonEncoding.csproj
           PACKAGE_NAME: Tedd.MortonEncoding
           NUGET_SOURCE: https://api.nuget.org
@@ -107,7 +114,7 @@ jobs:
         if: steps.publish_nuget.outcome == 'failure'
         shell: pwsh
         env:
-          NUGET_KEY: ${{ secrets.NUGET_API_KEY }}
+          NUGET_KEY: ${{ steps.nuget_login.outputs.NUGET_API_KEY }}
           PACKAGE_VERSION: ${{ steps.version.outputs.version }}
         run: |
           $projectPath = 'src/Tedd.MortonEncoding/Tedd.MortonEncoding.csproj'
